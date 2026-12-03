@@ -69,12 +69,12 @@ flowchart TD
     C --> E[Combined component list]
     D --> E
     E --> F{For each row:<br/>match by name + version}
-    F -- not found --> S[SKIP]
-    F -- found --> G[GET component href<br/>full current object]
+    F -->|"not found"| S[SKIP]
+    F -->|"found"| G[GET component href<br/>full current object]
     G --> H[Apply non-empty cells]
-    H -- no changes --> S
-    H -- dry run --> R[DRY]
-    H -- --apply --> P[PUT full object back]
+    H -->|"no changes"| S
+    H -->|"dry run"| R[DRY]
+    H -->|"--apply"| P[PUT full object back]
     P --> O[OK / FAIL]
 ```
 
